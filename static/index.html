@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>AI Marketing Intelligence Assistant</title>
+  <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+  <main class="container">
+    <header>
+      <p class="eyebrow">RSG · SEO AUDIT</p>
+      <h1>AI Marketing Intelligence Assistant</h1>
+      <p class="muted">Crawl a website, inspect five technical SEO signals, and get prioritized actions.</p>
+    </header>
+    <section class="panel">
+      <form id="audit-form">
+        <label for="url">Website URL</label>
+        <input id="url" type="url" value="https://in.nothing.tech/" required>
+        <div class="row">
+          <div><label for="pages">Maximum pages</label><input id="pages" type="number" min="1" max="100" value="20"></div>
+          <div><label for="depth">Maximum depth</label><input id="depth" type="number" min="0" max="5" value="2"></div>
+        </div>
+        <button id="submit" type="submit">Run SEO audit</button>
+        <p id="status" class="muted" aria-live="polite"></p>
+      </form>
+    </section>
+    <section id="results" hidden>
+      <div class="score-panel">
+        <div><p class="eyebrow">OVERALL SEO SCORE</p><div id="score" class="score">—</div><p id="band" class="muted"></p></div>
+        <div><p id="site" class="site"></p><p id="crawl-summary" class="muted"></p></div>
+      </div>
+      <h2>SEO metrics</h2>
+      <div id="metrics" class="metrics"></div>
+      <h2>Prioritized recommendations</h2>
+      <div id="recommendations" class="panel"></div>
+      <details class="panel"><summary>Technical details (JSON)</summary><pre id="raw"></pre></details>
+    </section>
+  </main>
+  <script src="/app.js"></script>
+</body>
+</html>
