@@ -8,35 +8,110 @@
 </head>
 <body>
   <main class="container">
-    <header>
-      <p class="eyebrow">RSG · SEO AUDIT</p>
+
+    <header class="header">
+      <div class="brand">
+        <span class="brand-mark">R</span>
+        <span>RSG · MARKETING TOOLS</span>
+      </div>
+
+      <p class="eyebrow">WEBSITE ANALYSIS</p>
       <h1>AI Marketing Intelligence Assistant</h1>
-      <p class="muted">Crawl a website, inspect five technical SEO signals, and get prioritized actions.</p>
+      <p class="subtitle">
+        Understand your website's technical SEO health and discover
+        practical improvements through a simple audit.
+      </p>
     </header>
-    <section class="panel">
+
+    <section class="panel audit-panel">
+      <div class="section-heading">
+        <div>
+          <h2>Start a website audit</h2>
+          <p class="muted">Enter a website and choose how much of it to scan.</p>
+        </div>
+        <span class="step-label">AUDIT SETTINGS</span>
+      </div>
+
       <form id="audit-form">
         <label for="url">Website URL</label>
-        <input id="url" type="url" value="https://in.nothing.tech/" required>
+        <input id="url" type="url" value="https://in.nothing.tech/"
+          placeholder="https://example.com" required>
+
         <div class="row">
-          <div><label for="pages">Maximum pages</label><input id="pages" type="number" min="1" max="100" value="20"></div>
-          <div><label for="depth">Maximum depth</label><input id="depth" type="number" min="0" max="5" value="2"></div>
+          <div>
+            <label for="pages">Maximum pages</label>
+            <input id="pages" type="number" min="1" max="100" value="20">
+          </div>
+          <div>
+            <label for="depth">Maximum crawl depth</label>
+            <input id="depth" type="number" min="0" max="5" value="2">
+          </div>
         </div>
-        <button id="submit" type="submit">Run SEO audit</button>
-        <p id="status" class="muted" aria-live="polite"></p>
+
+        <button id="submit" type="submit">
+          Run SEO audit <span aria-hidden="true">→</span>
+        </button>
+
+        <p id="status" class="status muted" aria-live="polite"></p>
       </form>
     </section>
+
     <section id="results" hidden>
-      <div class="score-panel">
-        <div><p class="eyebrow">OVERALL SEO SCORE</p><div id="score" class="score">—</div><p id="band" class="muted"></p></div>
-        <div><p id="site" class="site"></p><p id="crawl-summary" class="muted"></p></div>
+      <div class="results-heading">
+        <div>
+          <p class="eyebrow">AUDIT REPORT</p>
+          <h2>Website performance overview</h2>
+        </div>
+        <span class="report-label">TECHNICAL SEO</span>
       </div>
-      <h2>SEO metrics</h2>
+
+      <section class="score-panel">
+        <div class="score-main">
+          <p class="eyebrow">OVERALL SEO SCORE</p>
+          <div id="score" class="score">—</div>
+          <p id="band" class="score-band muted"></p>
+        </div>
+
+        <div class="score-info">
+          <p class="info-label">WEBSITE ANALYZED</p>
+          <p id="site" class="site"></p>
+          <div class="score-divider"></div>
+          <p class="info-label">CRAWL SUMMARY</p>
+          <p id="crawl-summary" class="muted"></p>
+        </div>
+      </section>
+
+      <div class="section-title">
+        <div>
+          <h2>SEO metrics</h2>
+          <p class="muted">Five technical signals examined during the audit.</p>
+        </div>
+      </div>
+
       <div id="metrics" class="metrics"></div>
-      <h2>Prioritized recommendations</h2>
-      <div id="recommendations" class="panel"></div>
-      <details class="panel"><summary>Technical details (JSON)</summary><pre id="raw"></pre></details>
+
+      <div class="section-title">
+        <div>
+          <h2>Recommended actions</h2>
+          <p class="muted">Practical improvements based on the audit findings.</p>
+        </div>
+      </div>
+
+      <section id="recommendations" class="panel recommendations"></section>
+
+      <details class="panel technical-details">
+        <summary>View technical details (JSON)</summary>
+        <pre id="raw"></pre>
+      </details>
     </section>
+
+    <footer>
+      <p>RSG · AI Marketing Intelligence Assistant</p>
+      <p>Technical SEO audit for website analysis</p>
+    </footer>
+
   </main>
+
   <script src="/app.js"></script>
 </body>
 </html>
