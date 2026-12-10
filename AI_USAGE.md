@@ -24,9 +24,4 @@ I chose this because the score should be consistent and traceable. If an LLM cal
 
 I verified this by checking the score breakdown from the Nothing India audit and comparing it with the metric counts.
 
-## What I would improve with one more day
-
-- Test the crawler on more websites, especially JavaScript-heavy websites.
-- Improve JSON-LD validation and add canonical URL checks.
-- Add better retry handling and more detailed crawl logs.
-- Manually inspect more of the crawled pages and compare their results with the audit report.
+I kept the actual calculations and scoring in Python because I wanted the results to be consistent and traceable. I used the LLM only where it could help without changing the audit findings.
